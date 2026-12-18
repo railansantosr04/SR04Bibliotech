@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bibliotech | Acesso</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topo"><span class="marca">📖 Bibliotech</span><span>Sistema de Gestão de Biblioteca</span></header>
+  <main class="container">
+    <section id="escolha" class="cartao tela">
+      <div class="icone">📚</div>
+      <h1>Bem-vindo ao Bibliotech</h1>
+      <p>Escolha como deseja acessar o sistema:</p>
+      <div class="opcoes">
+        <button type="button" class="opcao" data-perfil="usuario"><strong>👤 Usuário</strong><small>Aluno / Leitor</small></button>
+        <button type="button" class="opcao" data-perfil="admin"><strong>⚙️ Administrador</strong><small>Dono / Bibliotecário</small></button>
+      </div>
+    </section>
+
+    <section id="login" class="cartao tela" hidden>
+      <button type="button" id="voltar" class="link">← Voltar</button>
+      <div class="icone">🔐</div>
+      <h1 id="tituloLogin">Entrar</h1>
+      <p>Acesse sua conta ou crie um novo cadastro.</p>
+      <form id="formLogin">
+        <label for="identificacao">Usuário</label>
+        <input id="identificacao" name="identificacao" autocomplete="username" required>
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+        <button class="principal" type="submit">Entrar</button>
+        <p id="erro" class="erro" role="alert" aria-live="polite"></p>
+      </form>
+      <button type="button" id="irCadastro" class="link centro">Não tem conta? Criar cadastro</button>
+      <p class="dica" id="dicaLogin"></p>
+    </section>
+
+    <section id="cadastro" class="cartao tela" hidden>
+      <button type="button" id="voltarLogin" class="link">← Voltar para o login</button>
+      <div class="icone">📝</div>
+      <h1 id="tituloCadastro">Criar Conta</h1>
+      <form id="formCadastro">
+        <label for="cadUsuario">Usuário</label>
+        <input id="cadUsuario" name="cadUsuario" required>
+        <label for="cadEmail">E-mail de contato</label>
+        <input id="cadEmail" name="cadEmail" type="email" required>
+        <label for="cadSenha">Senha</label>
+        <input id="cadSenha" name="cadSenha" type="password" required>
+        <button class="principal" type="submit">Cadastrar</button>
+        <p id="erroCadastro" class="erro" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="painelAdmin" class="cartao tela" hidden>
+      <div class="cabecalho-painel">
+        <h1>Painel Administrativo</h1>
+        <button type="button" class="sair">Sair</button>
+      </div>
+      <p>Gerenciamento da biblioteca</p>
+      <div class="acoes">
+        <button type="button" data-abrir="gerenciarLivros">Cadastrar livro</button>
+        <button type="button" data-abrir="listaLivrosAdmin">Ver livros disponíveis</button>
+        <button type="button" data-abrir="listaUsuarios">Ver usuários e admins</button>
+      </div>
+
+      <h2>Resumo do sistema</h2>
+      <ul class="resumo">
+        <li>Livros cadastrados: <strong id="totalLivros">0</strong></li>
+        <li>Livros disponíveis: <strong id="totalDisponiveis">0</strong></li>
+        <li>Contas cadastradas (usuários/admins): <strong id="totalUsuarios">0</strong></li>
+      </ul>
+
+      <div id="gerenciarLivros" class="secao-interna" hidden>
+        <h2>Cadastrar Novo Livro</h2>
+        <form id="formLivro">
+          <label for="livroTitulo">Título do livro</label>
+          <input id="livroTitulo" required>
+          <label for="livroAutor">Autor</label>
+          <input id="livroAutor" required>
+          <label for="livroAno">Ano de publicação</label>
+          <input id="livroAno" type="number" min="1500" max="2100" required>
+          <button class="principal" type="submit">Salvar Livro</button>
+        </form>
+      </div>
+
+      <div id="listaLivrosAdmin" class="secao-interna" hidden>
+        <h2>Acervo de Livros</h2>
+        <div id="conteudoLivrosAdmin" class="lista-cards"></div>
+      </div>
+
+      <div id="listaUsuarios" class="secao-interna" hidden>
+        <h2>Contas Cadastradas</h2>
+        <div id="conteudoUsuarios" class="lista-cards"></div>
+      </div>
+    </section>
+
+    <section id="painelUsuario" class="cartao tela" hidden>
+      <div class="cabecalho-painel">
+        <h1>Área do Usuário</h1>
+        <button type="button" class="sair">Sair</button>
+      </div>
+      <p>Olá, <strong id="nomeUsuario"></strong>! Confira os livros disponíveis na biblioteca:</p>
+      <div class="acoes">
+        <button type="button" id="atualizarCatalogo">Atualizar lista de livros</button>
+      </div>
+      <h2>Livros Disponíveis</h2>
+      <div id="conteudoLivrosUsuario" class="lista-cards"></div>
+    </section>
+
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+  </main>
+  <footer>Bibliotech · Protótipo de acesso e acervo</footer>
+</body>
+</html>
